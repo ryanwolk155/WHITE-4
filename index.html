@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Minimalista</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background-color: #ffffff;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(44, 62, 80, 0.1);
+        }
+        
+        /* Banner principal */
+        .hero {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Layout principal */
+        .main-content {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        /* Posts do blog */
+        .posts {
+            flex: 2;
+        }
+        
+        .post {
+            background-color: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .post-image {
+            height: 250px;
+            background-color: #ecf0f1;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .post-content {
+            padding: 25px;
+        }
+        
+        .post-meta {
+            display: flex;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .post-meta span {
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .post-meta i {
+            margin-right: 5px;
+        }
+        
+        .post h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: #2c3e50;
+        }
+        
+        .post p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .read-more {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .read-more i {
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+        
+        .read-more:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Barra lateral */
+        .sidebar {
+            flex: 1;
+        }
+        
+        .sidebar-widget {
+            background-color: white;
+            border-radius: 4px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .sidebar-widget h3 {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 1.3rem;
+            color: #2c3e50;
+        }
+        
+        .about-me {
+            text-align: center;
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 5px solid #ecf0f1;
+        }
+        
+        .categories ul {
+            list-style: none;
+        }
+        
+        .categories ul li {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .categories ul li a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .categories ul li a:hover {
+            color: #3498db;
+        }
+        
+        .recent-posts ul {
+            list-style: none;
+        }
+        
+        .recent-posts ul li {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .recent-posts ul li:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        
+        .recent-post {
+            display: flex;
+            align-items: center;
+        }
+        
+        .recent-post img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 15px;
+        }
+        
+        .recent-post-content h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        
+        .recent-post-content span {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            background-color: #ecf0f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #555;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .tag:hover {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background-color: #2c3e50;
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .newsletter h2 {
+            margin-bottom: 15px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            opacity: 0.9;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #2980b9;
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #34495e;
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: #3498db;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #34495e;
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 10px;
+            }
+            
+            .hero {
+                padding: 60px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-form button {
+                border-radius: 4px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Blog Minimalista</div>
+                <nav>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Início</a></li>
+                        <li><a href="#"><i class="fas fa-folder"></i> Categorias</a></li>
+                        <li><a href="#"><i class="fas fa-info-circle"></i> Sobre</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner principal -->
+    <section class="hero">
+        <div class="container">
+            <h1>Bem-vindo ao Blog Minimalista</h1>
+            <p>Um espaço para ideias claras e conteúdo essencial, sem distrações desnecessárias.</p>
+            <a href="#" class="btn">Explorar Artigos</a>
+        </div>
+    </section>
+
+    <!-- Conteúdo principal -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Posts do blog -->
+            <section class="posts">
+                <article class="post">
+                    <div class="post-image" style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <span><i class="far fa-calendar"></i> 15 de Maio, 2023</span>
+                            <span><i class="far fa-folder"></i> Tecnologia</span>
+                            <span><i class="far fa-comments"></i> 12 Comentários</span>
+                        </div>
+                        <h2>O Futuro do Desenvolvimento Web em 2023</h2>
+                        <p>Explorando as tendências mais recentes em desenvolvimento web, desde frameworks JavaScript até novas abordagens de design responsivo. Como essas inovações estão moldando a experiência do usuário na web moderna.</p>
+                        <a href="#" class="read-more">Continuar Lendo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="post">
+                    <div class="post-image" style="background-image: url('https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <span><i class="far fa-calendar"></i> 8 de Maio, 2023</span>
+                            <span><i class="far fa-folder"></i> Design</span>
+                            <span><i class="far fa-comments"></i> 8 Comentários</span>
+                        </div>
+                        <h2>Princípios de Design que Todo Criador Deve Conhecer</h2>
+                        <p>Uma análise aprofundada dos princípios fundamentais do design que podem transformar qualquer projeto, seja um site, um aplicativo ou uma peça gráfica. Dicas práticas para aplicar esses conceitos no seu trabalho diário.</p>
+                        <a href="#" class="read-more">Continuar Lendo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+
+                <article class="post">
+                    <div class="post-image" style="background-image: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+                    <div class="post-content">
+                        <div class="post-meta">
+                            <span><i class="far fa-calendar"></i> 1 de Maio, 2023</span>
+                            <span><i class="far fa-folder"></i> Produtividade</span>
+                            <span><i class="far fa-comments"></i> 15 Comentários</span>
+                        </div>
+                        <h2>Como Manter o Foco em um Mundo de Distrações</h2>
+                        <p>Estratégias comprovadas para aumentar sua produtividade e manter o foco em meio às constantes distrações digitais. Ferramentas, técnicas e mentalidades que podem ajudar você a alcançar mais em menos tempo.</p>
+                        <a href="#" class="read-more">Continuar Lendo <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Barra lateral -->
+            <aside class="sidebar">
+                <div class="sidebar-widget about-me">
+                    <h3>Sobre Mim</h3>
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Foto do autor" class="profile-img">
+                    <p>Olá! Sou um desenvolvedor e designer apaixonado por criar experiências digitais incríveis. Adoro compartilhar conhecimento e conectar-me com pessoas criativas.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="sidebar-widget categories">
+                    <h3>Categorias</h3>
+                    <ul>
+                        <li><a href="#">Tecnologia <span>(12)</span></a></li>
+                        <li><a href="#">Design <span>(8)</span></a></li>
+                        <li><a href="#">Produtividade <span>(5)</span></a></li>
+                        <li><a href="#">Viagens <span>(7)</span></a></li>
+                        <li><a href="#">Livros <span>(4)</span></a></li>
+                        <li><a href="#">Inspiração <span>(9)</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget recent-posts">
+                    <h3>Posts Recentes</h3>
+                    <ul>
+                        <li>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Post recente">
+                                <div class="recent-post-content">
+                                    <h4>O Futuro do Desenvolvimento Web</h4>
+                                    <span>15 de Maio, 2023</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Post recente">
+                                <div class="recent-post-content">
+                                    <h4>Princípios de Design Essenciais</h4>
+                                    <span>8 de Maio, 2023</span>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="recent-post">
+                                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Post recente">
+                                <div class="recent-post-content">
+                                    <h4>Como Manter o Foco</h4>
+                                    <span>1 de Maio, 2023</span>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h3>Tags Populares</h3>
+                    <div class="tags">
+                        <a href="#" class="tag">Web Design</a>
+                        <a href="#" class="tag">JavaScript</a>
+                        <a href="#" class="tag">CSS</a>
+                        <a href="#" class="tag">HTML</a>
+                        <a href="#" class="tag">UX/UI</a>
+                        <a href="#" class="tag">Produtividade</a>
+                        <a href="#" class="tag">Ferramentas</a>
+                        <a href="#" class="tag">Inspiração</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Assine Nossa Newsletter</h2>
+            <p>Receba atualizações, artigos exclusivos e dicas diretamente no seu e-mail.</p>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Seu melhor e-mail" required>
+                <button type="submit">Inscrever-se</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Blog Minimalista</h3>
+                    <p>Um blog dedicado a compartilhar conhecimento, inspiração e experiências sobre tecnologia, design e vida criativa.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Links Rápidos</h3>
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#">Sobre</a></li>
+                        <li><a href="#">Artigos</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categorias</h3>
+                    <ul>
+                        <li><a href="#">Tecnologia</a></li>
+                        <li><a href="#">Design</a></li>
+                        <li><a href="#">Produtividade</a></li>
+                        <li><a href="#">Viagens</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Conecte-se</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Blog Minimalista. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
